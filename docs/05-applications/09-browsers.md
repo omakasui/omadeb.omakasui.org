@@ -1,6 +1,6 @@
 # Browsers
 
-Omadeb ships with Chromium, the plain open-source build, installed as a native APT package from the [XTraDeb](https://launchpad.net/~xtradeb/+archive/ubuntu/apps) PPA rather than a Snap. It's what `Shift + Super + B` opens and what web apps run inside.
+Omadeb ships with Chromium, the plain open-source build, installed as a native APT package from the Debian repositories. It's what `Shift + Super + B` opens and what web apps run inside.
 
 ## Installing Another One
 

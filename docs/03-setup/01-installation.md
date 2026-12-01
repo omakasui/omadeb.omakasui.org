@@ -4,7 +4,7 @@ Get started with Omadeb on your fresh Debian system
 
 ## Prerequisites
 
-- [A fresh install of Debian](https://www.debian.org/distrib/) on your computer
+- [A fresh install of Debian **13 (trixie)** or later](https://www.debian.org/distrib/) on your computer
 - A stable connection, to avoid errors when downloading apps and packages
 
 Omadeb is designed for **GNOME**. This means your Debian installation must include a GNOME desktop environment.
