@@ -1,29 +1,20 @@
 # Branding
 
-The boot splash, the login screen, and the About window can all be replaced. Branding files live in `~/.config/omadeb/branding/`.
+The icons can be replaced. Branding files live in `~/.config/omadeb/branding/`.
 
-The simplest route is to follow a theme: _Style > Plymouth_ in the Omadeb Menu, or `omadeb plymouth set-by-theme "Tokyo Night"`. See [Themes](/manual/essentials/themes). The rest of this page is for picking colors and logos by hand.
+The boot splash and the login screen use Omadeb's own artwork, installed with the system, and can't be changed from Omadeb. _Update > Config_ in the Omadeb Menu puts them back if something overwrote them.
 
-## Screen
+## About Screen
 
-The About window (_About_ in the Omadeb Menu) shows system information beside an ASCII logo, read from `~/.config/omadeb/branding/about.txt`. Change it under _Style > About_:
+The About window (_About_ in the Omadeb Menu) shows system information with [Fastfetch](/manual/applications/tuis#fastfetch), beside the Debian logo.
 
-- **Edit Text** opens the file in your editor
-- **Set From Image** picks a PNG or SVG from `~/Pictures` and converts it to ASCII
-- **Restore Default** puts the Omadeb logo back
+> [!note]
+> _Style > About_ and `omadeb branding about` write a custom logo to `~/.config/omadeb/branding/about.txt`, but the About window doesn't read that file yet, and _Restore Default_ fails. Use them once a release fixes this.
 
-From the terminal:
-
-```bash
-omadeb branding about text
-omadeb branding about image
-omadeb branding about reset
-```
-
-To tune the conversion, run it yourself:
+`omadeb transcode ascii` turns a PNG or SVG into text art on its own:
 
 ```bash
-omadeb transcode ascii ~/logo.svg ~/.config/omadeb/branding/about.txt --width 54 --height 26
+omadeb transcode ascii ~/logo.svg ~/logo.txt --width 54 --height 26
 ```
 
 Options: `--width`, `--height`, `--mode braille|block`, `--threshold 0-100`, `--invert`. Braille packs in more detail, block reads better at small sizes.

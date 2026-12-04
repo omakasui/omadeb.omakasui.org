@@ -6,7 +6,7 @@ For more advanced tiling, Omadeb ships with [Tactile](https://extensions.gnome.o
 
 ## Omadeb's Grid: 4 Columns, 2 Rows
 
-Omadeb configures Tactile with a 3-column, 2-row grid (6 zones). Omadeb extends this to a **4-column, 2-row uniform grid** — 8 equal zones — giving more flexibility on larger displays and making it easy to tile 3 or 4 applications side by side without overlap.
+Tactile's default is a 3-column, 2-row grid (6 zones). Omadeb extends this to a **4-column, 2-row uniform grid** — 8 equal zones — giving more flexibility on larger displays and making it easy to tile 3 or 4 applications side by side without overlap.
 
 The gap between tiles is set to 10px.
 

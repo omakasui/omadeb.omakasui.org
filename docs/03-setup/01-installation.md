@@ -4,7 +4,7 @@ Get started with Omadeb on your fresh Debian system
 
 ## Prerequisites
 
-- [A fresh install of Debian **13 (trixie)** or later](https://www.debian.org/distrib/) on your computer
+- [A fresh install of Debian **13 (trixie)** or later](https://www.debian.org/distrib/) on an x86_64 computer
 - A stable connection, to avoid errors when downloading apps and packages
 
 Omadeb is designed for **GNOME**. This means your Debian installation must include a GNOME desktop environment.
@@ -22,8 +22,10 @@ To install Omadeb, simply run the following command in your terminal:
 curl -fsSL https://omadeb.omakasui.org/install | bash
 ```
 
-The command downloads Omadeb to your terminal and starts the installation. You’ll be asked for your username and email to configure Git, then later to confirm the extensions that will be installed. A reboot is required at the end.
+If `curl` is not installed yet, add it first with `sudo apt install curl`.
+
+The command downloads Omadeb to your terminal and starts the installation. You'll be asked for your full name and email to configure Git, then later to confirm the extensions that will be installed. A reboot is required at the end.
 
 **Rebooting is strongly recommended**, even just to let GNOME apply its updates.
 
-If you encounter errors, you can consult the [dedicated section](/manual/setup/troubleshooting#installation) in **troubleshooting**.
+The installer writes its log to `/var/log/omadeb-install.log`. If you encounter errors, you can consult the [dedicated section](/manual/setup/troubleshooting#installation) in **troubleshooting**.

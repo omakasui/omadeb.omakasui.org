@@ -19,25 +19,34 @@ omadeb theme set --help    # usage, arguments, examples
 omadeb commands            # every command, one per line
 omadeb commands --all      # include hidden internal commands
 omadeb commands --json     # machine-readable, for scripting
+omadeb commands --markdown # a Markdown table of every command
+omadeb commands --check    # validate the command metadata and routes
 ```
 
 Tab completion is enabled in bash for groups, commands, and their arguments.
 
 ## Everyday Commands
 
-| Command                         | Action                               |
-| ------------------------------- | ------------------------------------ |
-| `omadeb update`                 | Update Omadeb and system packages    |
-| `omadeb version`                | Show the installed version           |
-| `omadeb theme list`             | List available themes                |
-| `omadeb theme set <name>`       | Apply a theme                        |
-| `omadeb theme bg next`          | Cycle to the next background         |
-| `omadeb font set <name>`        | Set the system monospace font        |
-| `omadeb default browser <name>` | Set the default browser              |
-| `omadeb reminder <minutes>`     | Set a reminder                       |
-| `omadeb transcode`              | Transcode a picture or video         |
-| `omadeb share file`             | Send a file with LocalSend           |
-| `omadeb debug`                  | Collect diagnostics for a bug report |
-| `omadeb menu`                   | Open the Omadeb Menu                 |
+| Command                         | Action                                   |
+| ------------------------------- | ---------------------------------------- |
+| `omadeb update`                 | Update Omadeb and system packages        |
+| `omadeb update firmware`        | Update the firmware with fwupd           |
+| `omadeb version`                | Show the installed version               |
+| `omadeb channel set <channel>`  | Switch to the stable, rc or dev channel  |
+| `omadeb theme list`             | List available themes                    |
+| `omadeb theme current`          | Show the active theme                    |
+| `omadeb theme set <name>`       | Apply a theme                            |
+| `omadeb theme install <url>`    | Install a theme from a git repository    |
+| `omadeb theme update`           | Update the themes installed from git     |
+| `omadeb theme bg next`          | Cycle to the next background             |
+| `omadeb font set <name>`        | Set the terminal font                    |
+| `omadeb default browser <name>` | Set the default browser                  |
+| `omadeb env set <name> <value>` | Set an environment variable in `.bashrc` |
+| `omadeb tui install`            | Add a launcher for a terminal app        |
+| `omadeb reminder <minutes>`     | Set a reminder                           |
+| `omadeb transcode`              | Transcode a picture or video             |
+| `omadeb share file`             | Send a file with LocalSend               |
+| `omadeb debug`                  | Collect diagnostics for a bug report     |
+| `omadeb menu`                   | Open the Omadeb Menu                     |
 
 Commands that need root prompt for `sudo` themselves.

@@ -14,9 +14,9 @@ omadeb gnome keybinding add "Notes" "obsidian" "<Super><Control>o"
 omadeb gnome keybinding drop "Notes"
 ```
 
-Run `omadeb gnome keybinding add` with no arguments to be prompted for the three values interactively.
+Run `omadeb gnome keybinding add` with no arguments to be prompted for the three values interactively, and `omadeb gnome keybinding drop` with no arguments to pick the shortcuts to remove from a list. Both are also in the Omadeb Menu, under _Setup > Keybindings_.
 
-Adding a shortcut that reuses an existing key combination replaces the old one. Removing is by name, not by key combination.
+Adding a shortcut that reuses an existing key combination replaces the old one. Removing is by name, not by key combination, and removes every shortcut with that name.
 
 > [!note]
 > Custom keybindings are reset by _Update > Config > Keybindings_ in the Omadeb Menu, which restores the Omadeb defaults.

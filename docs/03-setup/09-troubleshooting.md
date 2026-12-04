@@ -6,17 +6,24 @@ If you encounter any errors, this section is a good place to start troubleshooti
 
 `omadeb reinstall` restores the default packages and configs. Your own files are untouched, but customized Omadeb configs are overwritten. To reset a single config instead, use _Update > Config_ in the Omadeb Menu.
 
-Migration backups are kept in `~/.local/share/omadeb-backup-{timestamp}/`.
+> [!warning]
+> In Omadeb 1.5, `omadeb reinstall` stops at its first step, the fresh copy of the Omadeb sources, and changes nothing. Until a release fixes it, run its other two steps yourself: `omadeb-reinstall-pkgs`, then `omadeb-reinstall-configs`. Remove `~/.local/share/omadeb-new` if a failed attempt left it behind.
+
+A config reset from _Update > Config_ keeps the previous file next to it, as `<file>.bak.<timestamp>`.
 
 ## Diagnostics
 
-`omadeb debug` collects system state into `/tmp/omadeb-debug.log`: version and branch, hardware, session type, GNOME extensions, installed packages, and recent kernel messages. Attach it when reporting an issue.
+`omadeb debug` collects system state into `/tmp/omadeb-debug.log`: the Omadeb branch, the Debian release and kernel, CPU, memory, disks and PCI devices, kernel messages, the warnings and errors of the current boot, and the packages you installed. Attach it when reporting an issue.
 
 ```bash
-omadeb debug              # write the log
+omadeb debug              # write the log, then upload, view or save it
 omadeb debug --print      # write it and print it
 omadeb debug --no-sudo    # skip the dmesg section, no sudo needed
 ```
+
+Without `--print`, it asks what to do with the log: upload it to [0x0.st](https://0x0.st) for a link that expires after 24 hours, view it, or save a copy in the current directory.
+
+The output of the last `omadeb update` is kept in `/tmp/omadeb-update.log`, until the next reboot.
 
 ## Installation
 
@@ -28,6 +35,8 @@ If installation fails, retry with:
 source ~/.local/share/omadeb/install.sh
 ```
 
+The log of the failed run is in `/var/log/omadeb-install.log`.
+
 ### Permission Issues
 
 Ensure you have sudo privileges:
@@ -36,11 +45,11 @@ Ensure you have sudo privileges:
 sudo -v
 ```
 
-### LVM Encryption
+### LVM and Disk Encryption
 
-If the system disk is encrypted using LVM, Omadeb will not apply the Plymouth customization.
+If the root filesystem is on LVM or an encrypted volume, the installer will not apply the Plymouth customization.
 
-This is intentional. Encrypted LVM setups require an early password prompt during boot, and overriding the default Plymouth behavior can interfere with that flow. To avoid breaking the unlock process, the migration simply skips the Plymouth customization when disk encryption is detected.
+This is intentional. Encrypted setups require an early password prompt during boot, and overriding the default Plymouth behavior can interfere with that flow. To avoid breaking the unlock process, the installer skips the Plymouth customization whenever `/etc/fstab` mounts a device-mapper volume, encrypted or not.
 
 The system will boot normally using the default configuration required for encrypted volumes.
 

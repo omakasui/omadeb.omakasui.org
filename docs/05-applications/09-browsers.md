@@ -10,7 +10,7 @@ _Install > Browser_ in the Omadeb Menu offers Chrome, Edge, Brave, Firefox, and 
 omadeb install browser firefox
 ```
 
-Firefox comes from the Mozilla PPA, pinned so Ubuntu's transitional Snap package can't replace it.
+Firefox ESR, Debian's own long-term build of Firefox, is preinstalled as well. Pick it as the default below if you prefer it to Chromium.
 
 ## Making One the Default
 
@@ -31,7 +31,7 @@ Firefox and Zen get a `policies.json` and native Wayland mode instead, enabling 
 
 ### Signing Into a Google Account
 
-The open-source Chromium build doesn't ship the OAuth credentials Google requires, so account sign-in fails out of the box. Run _Install > Service > Chromium Account_, or:
+The open-source Chromium build doesn't ship the OAuth credentials Google requires, so account sign-in fails out of the box. Add them with:
 
 ```bash
 omadeb install chromium google account

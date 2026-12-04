@@ -13,7 +13,7 @@ omadeb default terminal ghostty
 | Command                   | Accepts                                                 | Affects                                                            |
 | ------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------ |
 | `omadeb default browser`  | `chromium`, `chrome`, `brave`, `edge`, `firefox`, `zen` | `xdg-settings`, plus the `http`, `https`, and `text/html` handlers |
-| `omadeb default editor`   | `code`, `cursor`, `zed`, `vim`, `emacs`, `nvim`         | `EDITOR` and `SUDO_EDITOR`                                         |
+| `omadeb default editor`   | `code`, `cursor`, `zed`, `vim`, `emacs`, `nvim`         | `EDITOR` in `~/.bashrc`; `SUDO_EDITOR` follows it                  |
 | `omadeb default terminal` | `alacritty`, `ghostty`, `kitty`                         | `xdg-terminal-exec`, which is what `Super + Return` calls          |
 
 The same options are under _Setup > Defaults_ in the Omadeb Menu, which lists only the applications actually installed and marks the current one.
@@ -29,8 +29,17 @@ omadeb setup dns              # choose interactively
 omadeb setup dns Cloudflare
 ```
 
-Options are `Cloudflare` (1.1.1.1, DNS over TLS), `Google` (8.8.8.8), `DHCP` to hand resolution back to your network, and `Custom` to enter your own servers.
+Options are `Cloudflare` (1.1.1.1) and `Google` (8.8.8.8), both with DNS over TLS when the server offers it and Quad9 as the fallback, `DHCP` to hand resolution back to your network, and `Custom` to enter your own servers. Also at _Setup > DNS_ in the Omadeb Menu.
 
-Picking anything other than `DHCP` also stops DHCP from overriding your choice on reconnect. Also at _Setup > DNS_ in the Omadeb Menu.
+The choice is written to `systemd-resolved`. Connections managed by NetworkManager, the GNOME default on Debian, can still add the DNS servers your network hands out; set _IPv4 > DNS > Automatic_ to off for a connection in _Settings_ to stop that.
 
-To replace the About screen, the boot splash, or the login screen, see [Branding](/manual/configuration/branding).
+## Other Setup
+
+_Setup_ in the Omadeb Menu also has:
+
+- _System Sleep_: turn suspend on or off, which also hides it from the system menu
+- _Folders_: add or remove app grid folders
+- _Keybindings_: add or remove [custom hotkeys](/manual/configuration/extra-hotkeys)
+- _Config_: edit the Walker configuration or your `~/.XCompose`, and reload them
+
+For the icons and the About screen, see [Branding](/manual/configuration/branding).
